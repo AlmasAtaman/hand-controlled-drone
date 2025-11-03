@@ -222,7 +222,7 @@ class DataCollector:
         """
         Convert features to JSON-serializable format.
 
-        This method handles numpy arrays and other non-serializable types.
+        This method handles numpy arrays, booleans, and other non-serializable types.
 
         Args:
             features (Dict): Dictionary of features from FeatureExtractor
@@ -236,6 +236,9 @@ class DataCollector:
             if isinstance(value, np.ndarray):
                 # Convert numpy arrays to lists
                 serialized[key] = value.tolist()
+            elif isinstance(value, (bool, np.bool_)):
+                # Convert booleans (Python and numpy) to int for JSON compatibility
+                serialized[key] = int(value)
             elif isinstance(value, tuple):
                 # Convert tuples to lists
                 serialized[key] = list(value)
@@ -243,13 +246,15 @@ class DataCollector:
                 # Recursively serialize nested dictionaries
                 serialized[key] = self._serialize_features(value)
             elif isinstance(value, list):
-                # Handle lists that might contain tuples or numpy arrays
+                # Handle lists that might contain tuples, numpy arrays, or booleans
                 serialized[key] = [
-                    list(item) if isinstance(item, (tuple, np.ndarray)) else item
+                    int(item) if isinstance(item, (bool, np.bool_)) else
+                    list(item) if isinstance(item, (tuple, np.ndarray)) else
+                    item
                     for item in value
                 ]
             else:
-                # Keep as is (int, float, str, bool, None)
+                # Keep as is (int, float, str, None)
                 serialized[key] = value
 
         return serialized
