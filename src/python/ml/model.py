@@ -82,7 +82,7 @@ class GestureNet(nn.Module):
 
         print(f"GestureNet initialized:")
         print(f"  Input dim: {input_dim}")
-        print(f"  Hidden layers: {hidden_dim1} → {hidden_dim2}")
+        print(f"  Hidden layers: {hidden_dim1} -> {hidden_dim2}")
         print(f"  Output classes: {num_classes}")
         print(f"  Dropout rate: {dropout_rate}")
         print(f"  Total parameters: {self.count_parameters():,}")

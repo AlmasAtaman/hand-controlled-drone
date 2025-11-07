@@ -1,0 +1,24 @@
+# Gesture-Controlled Drone System - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Computer Vision
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+
+# Machine Learning
+torch>=2.0.0
+scikit-learn>=1.3.0
+numpy>=1.24.0
+
+# Data Processing
+scipy>=1.11.0
+
+# Visualization
+matplotlib>=3.7.0
+tqdm>=4.66.0
+
+# Physics Simulation
+pybullet>=3.2.0
+
+# Testing (optional)
+pytest>=7.4.0
